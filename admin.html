@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | Dr. RANIA LOTFY CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=2" />
+</head>
+<body>
+  <!-- ================= PIN LOGIN OVERLAY ================= -->
+  <div class="pin-overlay" id="pinOverlay">
+    <div class="pin-card">
+      <div class="pin-brand">
+        <span class="pin-monogram">RL</span>
+        <h1 data-ai18n="pinTitle">لوحة تحكم عيادة د. رانيا لطفي</h1>
+        <p data-ai18n="pinSub">أدخلي رمز الدخول لإدارة محتوى الموقع والحجوزات</p>
+      </div>
+      <form id="pinForm">
+        <input type="password" id="pinInput" maxlength="24" autocomplete="off" placeholder="••••••••" required />
+        <button type="submit" class="btn-primary" data-ai18n="pinBtn">دخول للوحة التحكم</button>
+        <p class="pin-error" id="pinError"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN SHELL ================= -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">RL</div>
+        <div>
+          <strong class="sidebar-title">DR. RANIA LOTFY</strong>
+          <span class="sidebar-sub" data-ai18n="adminSub">إدارة الموقع والحجوزات</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Admin Sections">
+        <button type="button" class="nav-item active" data-tab="inbox">
+          <span data-ai18n="tabInbox">طلبات الحجز</span>
+          <span class="badge-count" id="inboxBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="branding" data-ai18n="tabBranding">الهوية والمظهر</button>
+        <button type="button" class="nav-item" data-tab="hero" data-ai18n="tabHero">الواجهة والصورة</button>
+        <button type="button" class="nav-item" data-tab="contact" data-ai18n="tabContact">العيادة والواتساب والسوشيال</button>
+        <button type="button" class="nav-item" data-tab="treatments" data-ai18n="tabTreatments">إدارة العلاجات والخدمات</button>
+        <button type="button" class="nav-item" data-tab="gallery" data-ai18n="tabGallery">معرض الأعمال (Gallery)</button>
+        <button type="button" class="nav-item" data-tab="about" data-ai18n="tabAbout">عن الدكتورة والشهادات</button>
+        <button type="button" class="nav-item" data-tab="stories" data-ai18n="tabStories">تجارب المراجعات</button>
+        <button type="button" class="nav-item" data-tab="backup" data-ai18n="tabBackup">نسخ احتياطي واستيراد</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="btn-outline-full" data-ai18n="viewSite">معاينة الموقع المباشر ↗</a>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="currentTabTitle" data-ai18n="tabInbox">طلبات الحجز</h2>
+          <span class="save-toast" id="saveToast"></span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn-ghost" id="adminLangBtn">EN</button>
+          <button type="button" class="btn-primary" id="saveAllBtn" data-ai18n="saveAll">حفظ جميع التعديلات</button>
+        </div>
+      </header>
+
+      <div class="content-scroll">
+        <!-- TAB: BOOKING INBOX -->
+        <section class="tab-panel active" id="panel-inbox">
+          <div class="panel-toolbar">
+            <div class="filter-pills">
+              <button type="button" class="filter-btn active" data-filter="all" data-ai18n="filterAll">الكل</button>
+              <button type="button" class="filter-btn" data-filter="new" data-ai18n="filterNew">جديد</button>
+              <button type="button" class="filter-btn" data-filter="confirmed" data-ai18n="filterConfirmed">مؤكد</button>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" id="addDemoBookingBtn" data-ai18n="addTestBooking">+ إضافة حجز تجريبي</button>
+          </div>
+          <div id="bookingsContainer" class="bookings-list"></div>
+        </section>
+
+        <!-- TAB: BRANDING & THEME -->
+        <section class="tab-panel" id="panel-branding">
+          <div class="card">
+            <h3 class="card-title" data-ai18n="secBranding">إعدادات الهوية والألوان</h3>
+            <div class="form-grid-2">
+              <div class="field">
+                <label data-ai18n="lblDocName">اسم الدكتورة (يظهر في الهيدر والشعار)</label>
+                <input type="text" id="set_doctorName" />
+              </div>
+              <div class="field">
+                <label data-ai18n="lblDefLang">اللغة الافتراضية للموقع</label>
+                <select id="set_defaultLang">
+                  <option value="en">English (LTR)</option>
+                  <option value="ar">العربية (RTL)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-ai18n="lblBrandSubEn">الوصف المختصر (إنجليزي)</label>
+                <input type="text" id="set_brandSubEn" />
+              </div>
+              <div class="field">
+                <label data-ai18n="lblBrandSubAr">الوصف المختصر (عربي)</label>
+                <input type="text" id="set_brandSubAr" />
+              </div>
+              <div class="field">
+                <label data-ai18n="lblTheme">نمط الألوان (Theme)</label>
+                <select id="set_themePreset">
+                  <option value="obsidian-gold">Obsidian Black & Brushed Gold (الافتراضي)</option>
+                  <option value="slate-rose">Slate Grey & Rose Gold</option>
+                  <option value="emerald-gold">Deep Emerald & Gold</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-ai18n="lblPin">رمز الدخول للوحة التحكم (اتركه فارغاً لإلغاء القفل)</label>
+                <input type="text" id="set_adminPin" placeholder="1234" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: HERO & PORTRAIT -->
+        <section class="tab-panel" id="panel-hero">
+          <div class="card">
+            <h3 class="card-title" data-ai18n="secPortrait">صورة الدكتورة في الواجهة</h3>
+            <div class="portrait-upload-row">
+              <img id="adminPortraitPreview" src="assets/dr-rania-lotfi.png" alt="Preview" class="portrait-thumb" />
+              <div class="portrait-controls">
+                <label class="btn-outline-sm" for="portraitFileInput" data-ai18n="uploadImg">رفع صورة جديدة من الجهاز</label>
+                <input type="file" id="portraitFileInput" accept="image/*" hidden />
+                <div class="field" style="margin-top: 10px;">
+                  <label data-ai18n="lblPortraitPath">أو مسار / رابط الصورة</label>
+                  <input type="text" id="set_portraitSrc" dir="ltr" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" data-ai18n="secHeroText">نصوص الواجهة الرئيسية (Hero)</h3>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>التخصص والموقع (EN)</label>
+                <input type="text" id="hero_roleEn" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>التخصص والموقع (AR)</label>
+                <input type="text" id="hero_roleAr" />
+              </div>
+              <div class="field">
+                <label>العنوان الرئيسي (EN - يدعم &lt;em&gt; و &lt;br /&gt;)</label>
+                <textarea id="hero_titleEn" rows="2" dir="ltr"></textarea>
+              </div>
+              <div class="field">
+                <label>العنوان الرئيسي (AR - يدعم &lt;em&gt; و &lt;br /&gt;)</label>
+                <textarea id="hero_titleAr" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label>النص الفرعي (EN)</label>
+                <textarea id="hero_subtitleEn" rows="2" dir="ltr"></textarea>
+              </div>
+              <div class="field">
+                <label>النص الفرعي (AR)</label>
+                <textarea id="hero_subtitleAr" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label>زر الحجز (EN)</label>
+                <input type="text" id="hero_ctaEn" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>زر الحجز (AR)</label>
+                <input type="text" id="hero_ctaAr" />
+              </div>
+              <div class="field">
+                <label>إحصائية ١ (الرمز + الوصف EN/AR)</label>
+                <div class="inline-3">
+                  <input type="text" id="hero_stat1Num" placeholder="SFDA" dir="ltr" />
+                  <input type="text" id="hero_stat1LabelEn" placeholder="EN" dir="ltr" />
+                  <input type="text" id="hero_stat1LabelAr" placeholder="AR" />
+                </div>
+              </div>
+              <div class="field">
+                <label>إحصائية ٢ (الرمز + الوصف EN/AR)</label>
+                <div class="inline-3">
+                  <input type="text" id="hero_stat2Num" placeholder="KSA" dir="ltr" />
+                  <input type="text" id="hero_stat2LabelEn" placeholder="EN" dir="ltr" />
+                  <input type="text" id="hero_stat2LabelAr" placeholder="AR" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: CLINIC INFO, WHATSAPP & SOCIALS -->
+        <section class="tab-panel" id="panel-contact">
+          <div class="card">
+            <h3 class="card-title" data-ai18n="secClinicInfo">بيانات العيادة والواتساب في السعودية</h3>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>الفروع والعنوان (EN)</label>
+                <input type="text" id="con_locationsEn" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>الفروع والعنوان (AR)</label>
+                <input type="text" id="con_locationsAr" />
+              </div>
+              <div class="field">
+                <label>ساعات العمل (EN)</label>
+                <input type="text" id="con_hoursEn" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>ساعات العمل (AR)</label>
+                <input type="text" id="con_hoursAr" />
+              </div>
+              <div class="field">
+                <label>رقم الجوال الظاهر في الموقع</label>
+                <input type="text" id="con_phoneDisplay" dir="ltr" placeholder="+966 50 000 0000" />
+              </div>
+              <div class="field">
+                <label>رقم الواتساب للربط المباشر (بدون + أو مسافات)</label>
+                <input type="text" id="con_whatsappDigits" dir="ltr" placeholder="966500000000" />
+              </div>
+              <div class="field">
+                <label>سلوك نموذج الحجز عند الإرسال</label>
+                <select id="con_bookingMode">
+                  <option value="both">حفظ في لوحة التحكم + تجهيز رسالة واتساب</option>
+                  <option value="inbox">حفظ في لوحة التحكم فقط</option>
+                  <option value="whatsapp">حفظ + فتح واتساب تلقائياً فوراً</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" data-ai18n="secSocials">حسابات السوشيال ميديا وخرائط جوجل</h3>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Instagram URL</label>
+                <input type="url" id="con_instagram" dir="ltr" placeholder="https://instagram.com/..." />
+              </div>
+              <div class="field">
+                <label>TikTok URL</label>
+                <input type="url" id="con_tiktok" dir="ltr" placeholder="https://tiktok.com/@..." />
+              </div>
+              <div class="field">
+                <label>Snapchat URL</label>
+                <input type="url" id="con_snapchat" dir="ltr" placeholder="https://snapchat.com/add/..." />
+              </div>
+              <div class="field">
+                <label>X / Twitter URL</label>
+                <input type="url" id="con_twitter" dir="ltr" placeholder="https://x.com/..." />
+              </div>
+              <div class="field" style="grid-column: span 2;">
+                <label>Google Maps URL</label>
+                <input type="url" id="con_mapsUrl" dir="ltr" placeholder="https://maps.google.com/..." />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: TREATMENTS MANAGER -->
+        <section class="tab-panel" id="panel-treatments">
+          <div class="panel-toolbar">
+            <div class="filter-pills">
+              <button type="button" class="cat-btn active" data-cat="skin" data-ai18n="catSkin">الكولاجين والنضارة</button>
+              <button type="button" class="cat-btn" data-cat="injectables" data-ai18n="catInj">الحقن والتجميل</button>
+              <button type="button" class="cat-btn" data-cat="contour" data-ai18n="catCon">الشد والليزر</button>
+            </div>
+            <button type="button" class="btn-primary btn-sm" id="addTreatmentBtn" data-ai18n="addTreatment">+ إضافة علاج جديد</button>
+          </div>
+          <div id="treatmentsManagerList" class="items-stack"></div>
+        </section>
+
+        <!-- TAB: GALLERY MANAGER -->
+        <section class="tab-panel" id="panel-gallery">
+          <div class="panel-toolbar">
+            <h3 style="margin:0; font-size:1.05rem;">إدارة صور الأعمال والنتائج (Gallery)</h3>
+            <button type="button" class="btn-primary btn-sm" id="addGalleryBtn">+ إضافة صورة عمل</button>
+          </div>
+          <div id="galleryManagerList" class="items-stack"></div>
+        </section>
+
+        <!-- TAB: ABOUT & CREDENTIALS -->
+        <section class="tab-panel" id="panel-about">
+          <div class="card">
+            <h3 class="card-title" data-ai18n="secAbout">نبذة عن الدكتورة والمؤهلات</h3>
+            <div class="form-grid-2">
+              <div class="field">
+                <label>الفقرة الأولى (EN)</label>
+                <textarea id="abt_p1En" rows="3" dir="ltr"></textarea>
+              </div>
+              <div class="field">
+                <label>الفقرة الأولى (AR)</label>
+                <textarea id="abt_p1Ar" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label>الفقرة الثانية (EN)</label>
+                <textarea id="abt_p2En" rows="3" dir="ltr"></textarea>
+              </div>
+              <div class="field">
+                <label>الفقرة الثانية (AR)</label>
+                <textarea id="abt_p2Ar" rows="3"></textarea>
+              </div>
+              <div class="field">
+                <label>المؤهل ١ (EN)</label>
+                <input type="text" id="abt_cred1En" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>المؤهل ١ (AR)</label>
+                <input type="text" id="abt_cred1Ar" />
+              </div>
+              <div class="field">
+                <label>المؤهل ٢ (EN)</label>
+                <input type="text" id="abt_cred2En" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>المؤهل ٢ (AR)</label>
+                <input type="text" id="abt_cred2Ar" />
+              </div>
+              <div class="field">
+                <label>المؤهل ٣ (EN)</label>
+                <input type="text" id="abt_cred3En" dir="ltr" />
+              </div>
+              <div class="field">
+                <label>المؤهل ٣ (AR)</label>
+                <input type="text" id="abt_cred3Ar" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: TESTIMONIALS -->
+        <section class="tab-panel" id="panel-stories">
+          <div class="panel-toolbar">
+            <h3 style="margin:0; font-size:1.05rem;" data-ai18n="secStories">آراء وتجارب المراجعات</h3>
+            <button type="button" class="btn-primary btn-sm" id="addStoryBtn" data-ai18n="addStory">+ إضافة تجربة</button>
+          </div>
+          <div id="storiesManagerList" class="items-stack"></div>
+        </section>
+
+        <!-- TAB: BACKUP & EXPORT -->
+        <section class="tab-panel" id="panel-backup">
+          <div class="card">
+            <h3 class="card-title" data-ai18n="secBackup">تصدير واستيراد البيانات (JSON)</h3>
+            <p class="muted-note" data-ai18n="backupNote">
+              بعد الانتهاء من إدخال بيانات د. رانيا لطفي الفعلية، يمكنكِ تحميل نسخة احتياطية بصيغة JSON أو استعادتها في أي وقت.
+            </p>
+            <div class="backup-actions">
+              <button type="button" class="btn-primary" id="exportJsonBtn" data-ai18n="exportBtn">تصدير البيانات (JSON)</button>
+              <label class="btn-outline-sm" for="importJsonInput" data-ai18n="importBtn">استيراد ملف JSON</label>
+              <input type="file" id="importJsonInput" accept="application/json" hidden />
+              <button type="button" class="btn-danger" id="resetDefaultBtn" data-ai18n="resetBtn">استعادة الإعدادات الافتراضية</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="cms-data.js?v=14"></script>
+  <script src="admin.js?v=14"></script>
+</body>
+</html>
