@@ -5,8 +5,8 @@
    ============================================================ */
 
 const FIREBASE_CONFIG = {
-  apiKey: "",
-  projectId: ""
+  apiKey: "AIzaSyDwzfwDBT0YUyiXMqeEa7eListAXtkP9tY",
+  projectId: "drrania-c8c71"
 };
 
 function isFirebaseEnabled() {
