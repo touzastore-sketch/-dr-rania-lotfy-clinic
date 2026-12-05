@@ -37,6 +37,25 @@ pinForm.addEventListener("submit", (e) => {
     sessionStorage.setItem("dr_rania_admin_unlocked", "1");
     pinError.textContent = "";
     checkPinLock();
+
+// Sync remote CMS & Bookings from Firebase when configured
+if (typeof fetchCMSFromFirebase === "function") {
+  fetchCMSFromFirebase().then((remoteCms) => {
+    if (remoteCms) {
+      localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(remoteCms));
+      cms = loadCMS();
+      if (!adminShell.hidden) hydrateAllFields();
+    }
+  });
+}
+if (typeof fetchBookingsFromFirebase === "function") {
+  fetchBookingsFromFirebase().then((remoteBookings) => {
+    if (remoteBookings) {
+      saveBookings(remoteBookings);
+      if (!adminShell.hidden) renderBookingsInbox();
+    }
+  });
+}
   } else {
     pinError.textContent = adminLang === "ar" ? "رمز الدخول غير صحيح" : "Incorrect PIN";
   }
@@ -517,6 +536,9 @@ function renderBookingsInbox() {
       const id = btn.getAttribute("data-bk-confirm");
       const all = loadBookings().map((b) => (b.id === id ? { ...b, status: "confirmed" } : b));
       saveBookings(all);
+      if (typeof updateBookingStatusInFirebase === "function") {
+        updateBookingStatusInFirebase(id, "confirmed");
+      }
       renderBookingsInbox();
     });
   });
@@ -526,6 +548,9 @@ function renderBookingsInbox() {
       const id = btn.getAttribute("data-bk-del");
       const all = loadBookings().filter((b) => b.id !== id);
       saveBookings(all);
+      if (typeof deleteBookingInFirebase === "function") {
+        deleteBookingInFirebase(id);
+      }
       renderBookingsInbox();
     });
   });
@@ -606,3 +631,22 @@ window.addEventListener("storage", (e) => {
 });
 
 checkPinLock();
+
+// Sync remote CMS & Bookings from Firebase when configured
+if (typeof fetchCMSFromFirebase === "function") {
+  fetchCMSFromFirebase().then((remoteCms) => {
+    if (remoteCms) {
+      localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(remoteCms));
+      cms = loadCMS();
+      if (!adminShell.hidden) hydrateAllFields();
+    }
+  });
+}
+if (typeof fetchBookingsFromFirebase === "function") {
+  fetchBookingsFromFirebase().then((remoteBookings) => {
+    if (remoteBookings) {
+      saveBookings(remoteBookings);
+      if (!adminShell.hidden) renderBookingsInbox();
+    }
+  });
+}

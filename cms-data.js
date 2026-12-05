@@ -335,6 +335,9 @@ function loadCMS() {
 
 function saveCMS(data) {
   localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(data));
+  if (typeof saveCMSToFirebase === "function") {
+    saveCMSToFirebase(data);
+  }
 }
 
 function resetCMS() {
@@ -357,12 +360,16 @@ function saveBookings(list) {
 
 function addBooking(entry) {
   const list = loadBookings();
-  list.unshift({
+  const item = {
     id: "bk-" + Date.now(),
     createdAt: new Date().toISOString(),
     status: "new",
     ...entry
-  });
+  };
+  list.unshift(item);
   saveBookings(list);
+  if (typeof addBookingToFirebase === "function") {
+    addBookingToFirebase(item);
+  }
   return list;
 }

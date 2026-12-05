@@ -637,6 +637,16 @@ if (patientDateBtn && customCalendar) {
 }
 
 applyCMSAndLanguage(currentLang);
+
+// Hydrate live CMS from Firebase if configured
+if (typeof fetchCMSFromFirebase === "function") {
+  fetchCMSFromFirebase().then((remoteCms) => {
+    if (remoteCms) {
+      localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(remoteCms));
+      applyCMSAndLanguage(currentLang);
+    }
+  });
+}
   }
 });
 
@@ -733,3 +743,13 @@ if (patientDateBtn && customCalendar) {
 }
 
 applyCMSAndLanguage(currentLang);
+
+// Hydrate live CMS from Firebase if configured
+if (typeof fetchCMSFromFirebase === "function") {
+  fetchCMSFromFirebase().then((remoteCms) => {
+    if (remoteCms) {
+      localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(remoteCms));
+      applyCMSAndLanguage(currentLang);
+    }
+  });
+}
