@@ -272,7 +272,7 @@ const DEFAULT_CMS = {
     bookingMode: "whatsapp",
     instagram: "https://www.instagram.com/dr_ranialotify",
     tiktok: "https://www.tiktok.com/@dr.ranialotfy",
-    snapchat: "https://www.snapchat.com/add/dr.ranialotfy",
+    snapchat: "https://snapchat.com/t/MhU47djK",
     twitter: "https://x.com/DrRanialotfy",
     mapsUrl: ""
   },
