@@ -2,7 +2,7 @@
    DR. RANIA LOTFY — Shared CMS Data Store (LocalStorage + Defaults)
    ============================================================ */
 
-const CMS_STORAGE_KEY = "dr_rania_lotfi_cms_v6";
+const CMS_STORAGE_KEY = "dr_rania_lotfi_cms_v7";
 const BOOKINGS_STORAGE_KEY = "dr_rania_lotfi_bookings_v1";
 
 const DEFAULT_CMS = {
@@ -16,8 +16,8 @@ const DEFAULT_CMS = {
     portraitSrc: "assets/dr-rania-lotfi.png"
   },
   hero: {
-    roleEn: "Dermatology & Aesthetic Medicine • Riyadh & Jeddah",
-    roleAr: "أخصائية طب الجلدية والتجميل • الرياض وجدة",
+    roleEn: "Dermatology & Aesthetic Medicine • Al Sondos Clinics, Jeddah",
+    roleAr: "أخصائية طب الجلدية والتجميل • عيادات السندس، جدة",
     titleEn: "Renewed radiance <br />sculpted with <em>clarity</em><br />and clinical grace.",
     titleAr: "جمالكِ يتجدد <br />بدقةٍ <em>طبية</em><br />وإشراقةٍ طبيعية.",
     subtitleEn: "Private dermatology, collagen biostimulation, and skin-first aesthetic consultations with Dr. Rania Lotfy in Saudi Arabia.",
@@ -30,16 +30,16 @@ const DEFAULT_CMS = {
     stat1LabelEn: "Years of Experience in Dermatology",
     stat1LabelAr: "عاماً خبرة بالجلدية والتجميل",
     stat2Num: "KSA",
-    stat2LabelEn: "Riyadh • Jeddah",
-    stat2LabelAr: "الرياض • جدة"
+    stat2LabelEn: "Al Sondos Clinics",
+    stat2LabelAr: "عيادات السندس • جدة"
   },
   philosophy: {
     eyebrowEn: "Clinical Philosophy",
     eyebrowAr: "الفلسفة الطبية",
     headingEn: "Lasting beauty <em>begins with healthy skin</em> — never quick fixes.",
     headingAr: "الجمال الدائم <em>يبدأ من صحة البشرة</em> — بعيداً عن الحلول المؤقتة.",
-    descEn: "At Dr. Rania Lotfy's clinics in Riyadh and Jeddah, every treatment plan starts with deep skin diagnostics and collagen preservation for luminous, natural-looking longevity.",
-    descAr: "في عيادات د. رانيا لطفي بالرياض وجدة، نبدأ بتشخيص دقيق للبشرة والحفاظ على الكولاجين الطبيعي لنتائج مشرقة تدوم.",
+    descEn: "At Dr. Rania Lotfy's clinics in Al Sondos Clinics in Jeddah, every treatment plan starts with deep skin diagnostics and collagen preservation for luminous, natural-looking longevity.",
+    descAr: "في عيادات د. رانيا لطفي بعيادات السندس، جدة، نبدأ بتشخيص دقيق للبشرة والحفاظ على الكولاجين الطبيعي لنتائج مشرقة تدوم.",
     pillars: [
       {
         num: "01",
@@ -191,24 +191,57 @@ const DEFAULT_CMS = {
         id: "t-con-3",
         visible: true,
         optionValue: "t-con-3",
-        titleEn: "Medical Laser Devices",
-        titleAr: "أجهزة الليزر الطبية",
-        durationEn: "35 min • Pigmentation & glow",
-        durationAr: "٣٥ دقيقة • نضارة وتفتيح",
-        descEn: "Advanced laser protocols for skin rejuvenation, pigmentation removal, and smooth tone.",
-        descAr: "أحدث أجهزة الليزر لتجديد البشرة وتفتيح التصبغات وعلاج آثارها بأمان."
+        titleEn: "Laser Hair Removal",
+        titleAr: "ليزر إزالة الشعر",
+        durationEn: "25 min • Cooling & gentle",
+        durationAr: "٢٥ دقيقة • تبريد مريح وآمن",
+        descEn: "Medical-grade laser hair removal calibrated for all skin tones with advanced cooling comfort.",
+        descAr: "إزالة الشعر بالليزر الطبي بأحدث أجهزة التبريد المريحة والآمنة لجميع أنواع البشرة."
+      },
+      {
+        id: "t-con-4",
+        visible: true,
+        optionValue: "t-con-4",
+        titleEn: "Pigmentation & Melasma Laser",
+        titleAr: "ليزر التصبغات",
+        durationEn: "30 min • Even radiant tone",
+        durationAr: "٣٠ دقيقة • توحيد وتفتيح اللون",
+        descEn: "Targeted Q-switched and toning laser sessions to fade melasma, sun spots, and dark patches.",
+        descAr: "جلسات ليزر متخصصة لعلاج التصبغات والكلف وآثار الشمس وتوحيد لون البشرة."
+      },
+      {
+        id: "t-con-5",
+        visible: true,
+        optionValue: "t-con-5",
+        titleEn: "Face & Eyebrow Laser Bleaching",
+        titleAr: "خدمات التشقير للوجه والحواجب",
+        durationEn: "20 min • Fine hair lightening",
+        durationAr: "٢٠ دقيقة • تشقير ناعم بالليزر",
+        descEn: "Gentle laser bleaching for fine facial peach fuzz and eyebrows without irritation or thick regrowth.",
+        descAr: "تشقير آمن ولطيف لوبر الوجه والحواجب بالليزر بدون تهيج أو تحفيز لنمو الشعر."
+      },
+      {
+        id: "t-con-6",
+        visible: true,
+        optionValue: "t-con-6",
+        titleEn: "Fractional CO2 Laser",
+        titleAr: "ليزر الفراكشنال",
+        durationEn: "35 min • Pores & scars renewal",
+        durationAr: "٣٥ دقيقة • المسام والندبات",
+        descEn: "Precision fractional laser resurfacing for acne scars, enlarged pores, and smoother skin texture.",
+        descAr: "ليزر الفراكشنال لتجديد سطح البشرة وعلاج آثار حب الشباب والمسام الواسعة."
       }
     ]
   },
   stories: [
     {
       id: "s-1",
-      quoteEn: "\"Dr. Rania Lotfy recommended collagen biostimulation with a skin booster—my skin in Riyadh has never looked this firm and luminous.\"",
-      quoteAr: "\"د. رانيا لطفي رشحت لي تحفيز الكولاجين مع جلسة نضارة، وبشرتي في الرياض أصبحت أكثر تماسكاً وإشراقاً.\"",
+      quoteEn: "\"Dr. Rania Lotfy recommended collagen biostimulation with a skin booster—my skin at Al Sondos Clinics has never looked this firm and luminous.\"",
+      quoteAr: "\"د. رانيا لطفي رشحت لي تحفيز الكولاجين مع جلسة نضارة، وبشرتي في عيادات السندس أصبحت أكثر تماسكاً وإشراقاً.\"",
       authorEn: "Aljohara S.",
       authorAr: "الجوهرة س.",
-      tagEn: "Riyadh • Collagen & Glow",
-      tagAr: "الرياض • كولاجين ونضارة"
+      tagEn: "Jeddah • Collagen & Glow",
+      tagAr: "جدة • كولاجين ونضارة"
     },
     {
       id: "s-2",
@@ -225,13 +258,13 @@ const DEFAULT_CMS = {
       quoteAr: "\"عيادة راقية ومواد أصلية ومتابعة مستمرة بعد الجلسة. د. رانيا تهتم بصحة البشرة فعلاً.\"",
       authorEn: "Noura K.",
       authorAr: "نورة خ.",
-      tagEn: "Riyadh • Laser Toning",
-      tagAr: "الرياض • ليزر النضارة"
+      tagEn: "Jeddah • Laser Toning",
+      tagAr: "جدة • ليزر النضارة"
     }
   ],
   contact: {
-    locationsEn: "Riyadh (Al Olaya) • Jeddah (Al Shati)",
-    locationsAr: "الرياض (العليا) • جدة (الشاطئ)",
+    locationsEn: "Al Sondos Clinics — Al Fayha, Jeddah",
+    locationsAr: "عيادات السندس التخصصية — حي الفيحاء، جدة",
     hoursEn: "Saturday – Thursday | 1:00 PM – 10:00 PM",
     hoursAr: "السبت – الخميس | ١ ظهراً – ١٠ مساءً",
     phoneDisplay: "+966 56 646 2025",
