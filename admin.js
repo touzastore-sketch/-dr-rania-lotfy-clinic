@@ -434,74 +434,114 @@ if (addGalleryBtn) {
   });
 }
 
-// ================= STORIES CRUD =================
+// ================= VISUAL REVIEWS CRUD (Cloudinary + Firebase) =================
 function renderStoriesManager() {
   const container = document.getElementById("storiesManagerList");
-  container.innerHTML = (cms.stories || [])
-    .map((s, idx) => `
+  if (!container) return;
+  cms.reviews = cms.reviews || [];
+  container.innerHTML = cms.reviews
+    .map((r, idx) => `
       <div class="item-editor-card">
-        <div class="item-editor-head">
-          <strong>#${idx + 1} — ${s.authorAr || s.authorEn}</strong>
-          <button type="button" class="btn-danger btn-sm" data-s-del="${idx}">${adminLang === "ar" ? "حذف" : "Delete"}</button>
+        <div class="item-editor-head" style="gap:8px; flex-wrap:wrap;">
+          <strong>#${idx + 1} — ${escapeHtml(r.labelAr || r.labelEn || "Review")}</strong>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="btn-outline-sm" data-r-up="${idx}" ${idx === 0 ? "disabled" : ""} title="أعلى">↑</button>
+            <button type="button" class="btn-outline-sm" data-r-down="${idx}" ${idx === cms.reviews.length - 1 ? "disabled" : ""} title="أسفل">↓</button>
+            <button type="button" class="btn-danger btn-sm" data-r-del="${idx}">${adminLang === "ar" ? "حذف" : "Delete"}</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+          <img src="${escapeHtml(r.src)}" alt="Review ${idx + 1}" style="width:78px; height:96px; object-fit:contain; background:#0d0f15; border-radius:10px; border:1px solid rgba(212,175,106,0.35);" />
+          <label class="btn-outline-sm" style="cursor:pointer;">
+            رفع صورة جديدة (Cloud) ☁️
+            <input type="file" accept="image/*" data-r-file="${idx}" hidden />
+          </label>
         </div>
         <div class="form-grid-2">
           <div class="field">
-            <label>الاسم (EN)</label>
-            <input type="text" value="${escapeHtml(s.authorEn)}" data-s-idx="${idx}" data-s-field="authorEn" dir="ltr" />
+            <label>العنوان / الوسم (EN)</label>
+            <input type="text" value="${escapeHtml(r.labelEn)}" data-r-idx="${idx}" data-r-field="labelEn" dir="ltr" />
           </div>
           <div class="field">
-            <label>الاسم (AR)</label>
-            <input type="text" value="${escapeHtml(s.authorAr)}" data-s-idx="${idx}" data-s-field="authorAr" />
+            <label>العنوان / الوسم (AR)</label>
+            <input type="text" value="${escapeHtml(r.labelAr)}" data-r-idx="${idx}" data-r-field="labelAr" />
           </div>
-          <div class="field">
-            <label>الوسم / المدينة (EN)</label>
-            <input type="text" value="${escapeHtml(s.tagEn)}" data-s-idx="${idx}" data-s-field="tagEn" dir="ltr" />
-          </div>
-          <div class="field">
-            <label>الوسم / المدينة (AR)</label>
-            <input type="text" value="${escapeHtml(s.tagAr)}" data-s-idx="${idx}" data-s-field="tagAr" />
-          </div>
-          <div class="field">
-            <label>التجربة (EN)</label>
-            <textarea rows="2" data-s-idx="${idx}" data-s-field="quoteEn" dir="ltr">${escapeHtml(s.quoteEn)}</textarea>
-          </div>
-          <div class="field">
-            <label>التجربة (AR)</label>
-            <textarea rows="2" data-s-idx="${idx}" data-s-field="quoteAr">${escapeHtml(s.quoteAr)}</textarea>
+          <div class="field" style="grid-column:1 / -1;">
+            <label>رابط الصورة (Cloudinary f_auto,q_auto)</label>
+            <input type="text" value="${escapeHtml(r.src)}" data-r-idx="${idx}" data-r-field="src" dir="ltr" />
           </div>
         </div>
       </div>
     `)
     .join("");
 
-  container.querySelectorAll("[data-s-field]").forEach((input) => {
+  container.querySelectorAll("[data-r-field]").forEach((input) => {
     input.addEventListener("input", () => {
-      const idx = Number(input.getAttribute("data-s-idx"));
-      const field = input.getAttribute("data-s-field");
-      cms.stories[idx][field] = input.value;
+      const idx = Number(input.getAttribute("data-r-idx"));
+      const field = input.getAttribute("data-r-field");
+      cms.reviews[idx][field] = input.value;
     });
   });
 
-  container.querySelectorAll("[data-s-del]").forEach((btn) => {
+  container.querySelectorAll("[data-r-file]").forEach((fileInput) => {
+    fileInput.addEventListener("change", async () => {
+      const idx = Number(fileInput.getAttribute("data-r-file"));
+      const file = fileInput.files[0];
+      if (!file) return;
+      showToast(adminLang === "ar" ? "جاري رفع الريفيو على Cloudinary..." : "Uploading review...");
+      try {
+        const cloudUrl = await uploadImageToCloudinary(file);
+        cms.reviews[idx].src = cloudUrl;
+        saveCMS(cms);
+        renderStoriesManager();
+        showToast(adminLang === "ar" ? "✓ تم رفع الصورة وحفظها في قاعدة البيانات" : "✓ Uploaded & saved");
+      } catch (err) {
+        showToast(adminLang === "ar" ? "فشل الرفع على Cloudinary" : "Upload failed");
+      }
+    });
+  });
+
+  container.querySelectorAll("[data-r-up]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const idx = Number(btn.getAttribute("data-s-del"));
-      cms.stories.splice(idx, 1);
+      const idx = Number(btn.getAttribute("data-r-up"));
+      if (idx <= 0) return;
+      [cms.reviews[idx - 1], cms.reviews[idx]] = [cms.reviews[idx], cms.reviews[idx - 1]];
+      saveCMS(cms);
       renderStoriesManager();
+    });
+  });
+
+  container.querySelectorAll("[data-r-down]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-r-down"));
+      if (idx >= cms.reviews.length - 1) return;
+      [cms.reviews[idx + 1], cms.reviews[idx]] = [cms.reviews[idx], cms.reviews[idx + 1]];
+      saveCMS(cms);
+      renderStoriesManager();
+    });
+  });
+
+  container.querySelectorAll("[data-r-del]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-r-del"));
+      cms.reviews.splice(idx, 1);
+      saveCMS(cms);
+      renderStoriesManager();
+      showToast(adminLang === "ar" ? "✓ تم حذف الريفيو وتحديث قاعدة البيانات" : "✓ Deleted & synced");
     });
   });
 }
 
 document.getElementById("addStoryBtn").addEventListener("click", () => {
-  cms.stories.push({
-    id: "s-" + Date.now(),
-    authorEn: "Patient Name",
-    authorAr: "اسم المراجعة",
-    tagEn: "Riyadh • Aesthetic Care",
-    tagAr: "الرياض • عناية تجميلية",
-    quoteEn: "\"Wonderful experience and natural results.\"",
-    quoteAr: "\"تجربة رائعة ونتائج طبيعية جداً.\""
+  cms.reviews = cms.reviews || [];
+  cms.reviews.push({
+    src: cms.reviews[0]?.src || "",
+    labelEn: "Verified Patient Review",
+    labelAr: "تقييم مراجعة موثق"
   });
+  saveCMS(cms);
   renderStoriesManager();
+  showToast(adminLang === "ar" ? "✓ تمت إضافة خانة ريفيو جديدة" : "✓ Review slot added");
 });
 
 // ================= BOOKINGS INBOX =================
@@ -747,6 +787,7 @@ if (typeof fetchBookingsFromFirebase === "function") {
       labelAr: "تقييم مراجعة موثق"
     });
     saveCMS(cms);
+    renderStoriesManager();
     showToast("✓ تمت الإضافة للريفيوهات وحفظها في Firebase");
   });
 })();
