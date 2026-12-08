@@ -327,21 +327,81 @@ if (lightboxClose && lightboxModal) {
   });
 }
 
+const REVIEW_SCREENSHOTS = [
+  { src: "assets/reviews/review-1.jpg", labelEn: "Google Review • 5.0 ★", labelAr: "تقييم جوجل • ٥.٠ ★" },
+  { src: "assets/reviews/review-2.jpg", labelEn: "Google Review • Nose Threads", labelAr: "تقييم جوجل • خيوط الأنف" },
+  { src: "assets/reviews/review-3.jpg", labelEn: "Patient Story • Al Sondos Clinics", labelAr: "تجربة مراجعة • عيادات السندس" },
+  { src: "assets/reviews/review-4.jpg", labelEn: "Google Review • Local Guide", labelAr: "تقييم جوجل • مرشد محلي" },
+  { src: "assets/reviews/review-5.jpg", labelEn: "Snapchat Feedback", labelAr: "رسالة سناب شات" },
+  { src: "assets/reviews/review-6.jpg", labelEn: "Patient Consultation", labelAr: "استشارة ومتابعة" },
+  { src: "assets/reviews/review-7.jpg", labelEn: "Direct Patient Message", labelAr: "رسالة شكر مباشرة" },
+  { src: "assets/reviews/review-8.jpg", labelEn: "Clinic Lounge • Skin Glow", labelAr: "عيادات السندس • نضارة البشرة" }
+];
+
+let currentReviewIdx = 0;
+
+function openReviewLightbox(idx) {
+  const lb = document.getElementById("reviewLightbox");
+  const img = document.getElementById("rlbImg");
+  const cap = document.getElementById("rlbCaption");
+  if (!lb || !img) return;
+  currentReviewIdx = (idx + REVIEW_SCREENSHOTS.length) % REVIEW_SCREENSHOTS.length;
+  const item = REVIEW_SCREENSHOTS[currentReviewIdx];
+  img.src = item.src;
+  if (cap) cap.textContent = currentLang === "ar" ? item.labelAr : item.labelEn;
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeReviewLightbox() {
+  const lb = document.getElementById("reviewLightbox");
+  if (!lb) return;
+  lb.hidden = true;
+  document.body.style.overflow = "";
+}
+
+(function initReviewLightbox() {
+  const lb = document.getElementById("reviewLightbox");
+  if (!lb) return;
+  document.getElementById("rlbClose")?.addEventListener("click", closeReviewLightbox);
+  document.getElementById("rlbPrev")?.addEventListener("click", () => openReviewLightbox(currentReviewIdx - 1));
+  document.getElementById("rlbNext")?.addEventListener("click", () => openReviewLightbox(currentReviewIdx + 1));
+  lb.addEventListener("click", (e) => {
+    if (e.target === lb) closeReviewLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeReviewLightbox();
+    if (e.key === "ArrowLeft") openReviewLightbox(currentReviewIdx - 1);
+    if (e.key === "ArrowRight") openReviewLightbox(currentReviewIdx + 1);
+  });
+})();
+
 function renderStories() {
   const grid = document.querySelector(".stories-grid");
   if (!grid) return;
   const isAr = currentLang === "ar";
-  grid.innerHTML = (cms.stories || [])
-    .map((s) => `
-      <blockquote class="story-card reveal is-visible">
-        <p class="story-quote">${isAr ? s.quoteAr : s.quoteEn}</p>
-        <footer class="story-meta">
-          <span class="story-author">${isAr ? s.authorAr : s.authorEn}</span>
-          <span class="story-tag">${isAr ? s.tagAr : s.tagEn}</span>
-        </footer>
-      </blockquote>
-    `)
-    .join("");
+  grid.innerHTML = REVIEW_SCREENSHOTS.map((r, idx) => `
+    <article class="review-photo-card reveal is-visible" data-review-idx="${idx}" tabindex="0" role="button" aria-label="${isAr ? r.labelAr : r.labelEn}">
+      <div class="review-photo-frame">
+        <img src="${r.src}" alt="${isAr ? r.labelAr : r.labelEn}" loading="lazy" decoding="async" />
+      </div>
+      <div class="review-photo-footer">
+        <span class="review-badge">${isAr ? r.labelAr : r.labelEn}</span>
+        <span class="review-zoom-hint">${isAr ? "تكبير ↗" : "View ↗"}</span>
+      </div>
+    </article>
+  `).join("");
+
+  grid.querySelectorAll(".review-photo-card").forEach((card) => {
+    card.addEventListener("click", () => openReviewLightbox(Number(card.dataset.reviewIdx)));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openReviewLightbox(Number(card.dataset.reviewIdx));
+      }
+    });
+  });
 }
 
 function renderSocialLinks() {

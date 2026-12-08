@@ -284,37 +284,18 @@
         </h2>
       </div>
 
-      <div class="stories-grid">
-        <blockquote class="story-card reveal">
-          <p class="story-quote" data-i18n="story1Quote">
-            "Dr. Rania Lotfi recommended collagen biostimulation with a skin booster—my skin at Al Sondos Clinics has never looked this firm and luminous."
-          </p>
-          <footer class="story-meta">
-            <span class="story-author" data-i18n="story1Author">Aljohara S.</span>
-            <span class="story-tag" data-i18n="story1Tag">Jeddah • Collagen & Glow</span>
-          </footer>
-        </blockquote>
+      <div class="stories-grid" id="storiesGrid"></div>
+    </div>
 
-        <blockquote class="story-card reveal">
-          <p class="story-quote" data-i18n="story2Quote">
-            "Her touch is so gentle and honest. She explained every detail calmly and my Botox results look completely natural."
-          </p>
-          <footer class="story-meta">
-            <span class="story-author" data-i18n="story2Author">Lama A.</span>
-            <span class="story-tag" data-i18n="story2Tag">Jeddah • Soft Botox</span>
-          </footer>
-        </blockquote>
-
-        <blockquote class="story-card reveal">
-          <p class="story-quote" data-i18n="story3Quote">
-            "Spotless clinic, authentic products, and attentive follow-up. Dr. Rania truly cares about long-term skin health."
-          </p>
-          <footer class="story-meta">
-            <span class="story-author" data-i18n="story3Author">Noura K.</span>
-            <span class="story-tag" data-i18n="story3Tag">Jeddah • Laser Toning</span>
-          </footer>
-        </blockquote>
+    <!-- Review Lightbox Modal -->
+    <div class="review-lightbox" id="reviewLightbox" hidden aria-modal="true" role="dialog">
+      <button type="button" class="rlb-close" id="rlbClose" aria-label="Close">×</button>
+      <button type="button" class="rlb-nav rlb-prev" id="rlbPrev" aria-label="Previous">‹</button>
+      <div class="rlb-stage">
+        <img id="rlbImg" src="" alt="Patient Review" />
+        <p class="rlb-caption" id="rlbCaption"></p>
       </div>
+      <button type="button" class="rlb-nav rlb-next" id="rlbNext" aria-label="Next">›</button>
     </div>
   </section>
 

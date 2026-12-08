@@ -1608,3 +1608,151 @@ body[data-theme="emerald-gold"] {
   border: 0;
   display: block;
 }
+
+/* ================= UNIFORM PATIENT REVIEW SCREENSHOTS GRID ================= */
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.review-photo-card {
+  background: #12141b;
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.review-photo-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 106, 0.72);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.review-photo-frame {
+  height: 310px;
+  width: 100%;
+  background: #0d0f15;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.review-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.review-photo-card:hover .review-photo-frame img {
+  transform: scale(1.03);
+}
+
+.review-photo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 20, 27, 0.96);
+}
+
+.review-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f4dca8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-zoom-hint {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+}
+
+/* Review Lightbox */
+.review-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(6, 7, 11, 0.92);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.review-lightbox[hidden] {
+  display: none;
+}
+
+.rlb-stage {
+  max-width: min(760px, 88vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.rlb-stage img {
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 106, 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.rlb-caption {
+  color: #f4dca8;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.rlb-close,
+.rlb-nav {
+  position: fixed;
+  background: rgba(20, 22, 30, 0.85);
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  color: #f4dca8;
+  border-radius: 999px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+}
+
+.rlb-close { top: 20px; right: 24px; }
+.rlb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+.rlb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 1080px) {
+  .stories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .stories-grid {
+    grid-template-columns: 1fr;
+  }
+  .review-photo-frame {
+    height: 300px;
+  }
+}
