@@ -328,14 +328,14 @@ if (lightboxClose && lightboxModal) {
 }
 
 const REVIEW_SCREENSHOTS = [
-  { src: "assets/reviews/review-1.jpg", labelEn: "Google Review • 5.0 ★", labelAr: "تقييم جوجل • ٥.٠ ★" },
-  { src: "assets/reviews/review-2.jpg", labelEn: "Google Review • Nose Threads", labelAr: "تقييم جوجل • خيوط الأنف" },
-  { src: "assets/reviews/review-3.jpg", labelEn: "Patient Story • Al Sondos Clinics", labelAr: "تجربة مراجعة • عيادات السندس" },
-  { src: "assets/reviews/review-4.jpg", labelEn: "Google Review • Local Guide", labelAr: "تقييم جوجل • مرشد محلي" },
-  { src: "assets/reviews/review-5.jpg", labelEn: "Snapchat Feedback", labelAr: "رسالة سناب شات" },
-  { src: "assets/reviews/review-6.jpg", labelEn: "Patient Consultation", labelAr: "استشارة ومتابعة" },
-  { src: "assets/reviews/review-7.jpg", labelEn: "Direct Patient Message", labelAr: "رسالة شكر مباشرة" },
-  { src: "assets/reviews/review-8.jpg", labelEn: "Clinic Lounge • Skin Glow", labelAr: "عيادات السندس • نضارة البشرة" }
+  { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728965/wq81wh3hremctjxju5zq.jpg", labelEn: "Google Review • 5.0 ★", labelAr: "تقييم جوجل • ٥.٠ ★" },
+  { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728965/xicrreur8ixbb28kf8gx.jpg", labelEn: "Google Review • Nose Threads", labelAr: "تقييم جوجل • خيوط الأنف" },
+  { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728966/wsuhgvec0755zx7zpbbs.jpg", labelEn: "Patient Story • Al Sondos Clinics", labelAr: "تجربة مراجعة • عيادات السندس" },
+  { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728967/oc32so2evaswxm4abxtd.jpg", labelEn: "Google Review • Local Guide", labelAr: "تقييم جوجل • مرشد محلي" },
+  { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728967/ugf2mbs0m1g7rarjjivv.jpg", labelEn: "Snapchat Feedback", labelAr: "رسالة سناب شات" },
+  { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728968/to0evgp7btnztv48key9.jpg", labelEn: "Patient Consultation", labelAr: "استشارة ومتابعة" },
+  { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728969/vhgvpf0cmmyanokscm1l.jpg", labelEn: "Direct Patient Message", labelAr: "رسالة شكر مباشرة" },
+  { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728970/q3tyrtzmuku1fv7qn6dm.jpg", labelEn: "Clinic Lounge • Skin Glow", labelAr: "عيادات السندس • نضارة البشرة" }
 ];
 
 let currentReviewIdx = 0;
@@ -346,7 +346,9 @@ function openReviewLightbox(idx) {
   const cap = document.getElementById("rlbCaption");
   if (!lb || !img) return;
   currentReviewIdx = (idx + REVIEW_SCREENSHOTS.length) % REVIEW_SCREENSHOTS.length;
-  const item = REVIEW_SCREENSHOTS[currentReviewIdx];
+  const activeReviews = (cms.reviews && cms.reviews.length) ? cms.reviews : REVIEW_SCREENSHOTS;
+  currentReviewIdx = (idx + activeReviews.length) % activeReviews.length;
+  const item = activeReviews[currentReviewIdx];
   img.src = item.src;
   if (cap) cap.textContent = currentLang === "ar" ? item.labelAr : item.labelEn;
   lb.hidden = false;
@@ -381,7 +383,8 @@ function renderStories() {
   const grid = document.querySelector(".stories-grid");
   if (!grid) return;
   const isAr = currentLang === "ar";
-  grid.innerHTML = REVIEW_SCREENSHOTS.map((r, idx) => `
+  const activeReviews = (cms.reviews && cms.reviews.length) ? cms.reviews : REVIEW_SCREENSHOTS;
+  grid.innerHTML = activeReviews.map((r, idx) => `
     <article class="review-photo-card reveal is-visible" data-review-idx="${idx}" tabindex="0" role="button" aria-label="${isAr ? r.labelAr : r.labelEn}">
       <div class="review-photo-frame">
         <img src="${r.src}" alt="${isAr ? r.labelAr : r.labelEn}" loading="lazy" decoding="async" />
@@ -453,7 +456,7 @@ function applyCMSAndLanguage(lang) {
   const brandSubEl = document.querySelector("[data-i18n='brandSub']");
   if (brandSubEl) brandSubEl.textContent = isAr ? cms.settings.brandSubAr : cms.settings.brandSubEn;
 
-  const portrait = cms.settings.portraitSrc || "assets/dr-rania-lotfi.png";
+  const portrait = cms.settings.portraitSrc || "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728959/vr1fxg1zkoz8ph52uggs.png";
   const heroImg = document.querySelector(".hero-portrait-img");
   const aboutImg = document.querySelector(".about-portrait");
   if (heroImg) heroImg.src = portrait;

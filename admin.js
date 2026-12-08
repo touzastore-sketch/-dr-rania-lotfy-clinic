@@ -199,16 +199,41 @@ document.getElementById("saveAllBtn").addEventListener("click", () => {
   showToast(adminLang === "ar" ? "✓ تم الحفظ وتحديث الموقع" : "✓ Saved & synced to live site");
 });
 
-// Portrait File Upload (Base64)
-document.getElementById("portraitFileInput").addEventListener("change", (e) => {
+const CLOUDINARY_CLOUD_NAME = "ccnaucox";
+const CLOUDINARY_UPLOAD_PRESET = "drrrania_img";
+
+async function uploadImageToCloudinary(file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+    method: "POST",
+    body: formData
+  });
+  const data = await res.json();
+  if (!res.ok || !data.secure_url) {
+    throw new Error(data.error?.message || "Cloudinary upload failed");
+  }
+  return data.secure_url.includes("/f_auto,q_auto/")
+    ? data.secure_url
+    : data.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
+}
+
+// Portrait File Upload (Cloudinary f_auto,q_auto)
+document.getElementById("portraitFileInput").addEventListener("change", async (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    document.getElementById("set_portraitSrc").value = ev.target.result;
-    document.getElementById("adminPortraitPreview").src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
+  showToast(adminLang === "ar" ? "جاري رفع الصورة على السحابة..." : "Uploading to cloud...");
+  try {
+    const cloudUrl = await uploadImageToCloudinary(file);
+    document.getElementById("set_portraitSrc").value = cloudUrl;
+    document.getElementById("adminPortraitPreview").src = cloudUrl;
+    cms.settings.portraitSrc = cloudUrl;
+    saveCMS(cms);
+    showToast(adminLang === "ar" ? "✓ تم رفع الصورة وحفظها" : "✓ Uploaded & saved");
+  } catch (err) {
+    showToast(adminLang === "ar" ? "فشل الرفع على Cloudinary" : "Cloud upload failed");
+  }
 });
 
 // ================= TREATMENTS CRUD =================
@@ -367,16 +392,20 @@ function renderGalleryManager() {
   });
 
   container.querySelectorAll("[data-g-file]").forEach((fileInput) => {
-    fileInput.addEventListener("change", (e) => {
+    fileInput.addEventListener("change", async (e) => {
       const idx = Number(fileInput.getAttribute("data-g-file"));
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        cms.gallery[idx].imageSrc = ev.target.result;
+      showToast(adminLang === "ar" ? "جاري رفع الصورة على Cloudinary..." : "Uploading to Cloudinary...");
+      try {
+        const cloudUrl = await uploadImageToCloudinary(file);
+        cms.gallery[idx].imageSrc = cloudUrl;
+        saveCMS(cms);
         renderGalleryManager();
-      };
-      reader.readAsDataURL(file);
+        showToast(adminLang === "ar" ? "✓ تم الرفع والحفظ في قاعدة البيانات" : "✓ Uploaded & synced");
+      } catch (err) {
+        showToast(adminLang === "ar" ? "فشل الرفع على Cloudinary" : "Upload failed");
+      }
     });
   });
 
@@ -650,3 +679,74 @@ if (typeof fetchBookingsFromFirebase === "function") {
     }
   });
 }
+
+// ================= CLOUDINARY UPLOAD CENTER =================
+(function initCloudinaryUploadCenter() {
+  const fileInput = document.getElementById("cloudCenterFileInput");
+  const statusEl = document.getElementById("cloudUploadStatus");
+  const resultBox = document.getElementById("cloudResultBox");
+  const previewImg = document.getElementById("cloudResultPreview");
+  const urlInput = document.getElementById("cloudResultUrl");
+  if (!fileInput) return;
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    statusEl.textContent = "جاري الرفع إلى Cloudinary (f_auto, q_auto)...";
+    try {
+      const url = await uploadImageToCloudinary(file);
+      urlInput.value = url;
+      previewImg.src = url;
+      resultBox.style.display = "block";
+      statusEl.textContent = "✓ تم الرفع بنجاح بدون سحب ترافيك!";
+      showToast("✓ تم رفع الصورة إلى السحابة");
+    } catch (err) {
+      statusEl.textContent = "✗ تعذر الرفع: " + (err.message || "Error");
+    }
+  });
+
+  document.getElementById("cloudCopyUrlBtn")?.addEventListener("click", () => {
+    if (!urlInput.value) return;
+    navigator.clipboard?.writeText(urlInput.value);
+    showToast("✓ تم نسخ الرابط");
+  });
+
+  document.getElementById("cloudSetPortraitBtn")?.addEventListener("click", () => {
+    if (!urlInput.value) return;
+    cms.settings.portraitSrc = urlInput.value;
+    const setIn = document.getElementById("set_portraitSrc");
+    const setPrev = document.getElementById("adminPortraitPreview");
+    if (setIn) setIn.value = urlInput.value;
+    if (setPrev) setPrev.src = urlInput.value;
+    saveCMS(cms);
+    showToast("✓ تم تعيين الصورة الرئيسية وحفظها في Firebase");
+  });
+
+  document.getElementById("cloudAddGalleryBtn")?.addEventListener("click", () => {
+    if (!urlInput.value) return;
+    cms.gallery = cms.gallery || [];
+    cms.gallery.push({
+      id: "gal-" + Date.now(),
+      imageSrc: urlInput.value,
+      tagEn: "Clinical Result",
+      tagAr: "نتيجة علاجية",
+      captionEn: "Natural aesthetic enhancement",
+      captionAr: "نتيجة تجميلية طبيعية"
+    });
+    saveCMS(cms);
+    renderGalleryManager();
+    showToast("✓ تمت الإضافة لمعرض الأعمال وحفظها في Firebase");
+  });
+
+  document.getElementById("cloudAddReviewBtn")?.addEventListener("click", () => {
+    if (!urlInput.value) return;
+    cms.reviews = cms.reviews || [];
+    cms.reviews.push({
+      src: urlInput.value,
+      labelEn: "Verified Patient Review",
+      labelAr: "تقييم مراجعة موثق"
+    });
+    saveCMS(cms);
+    showToast("✓ تمت الإضافة للريفيوهات وحفظها في Firebase");
+  });
+})();

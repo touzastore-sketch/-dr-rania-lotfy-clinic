@@ -2,7 +2,7 @@
    DR. RANIA LOTFY — Shared CMS Data Store (LocalStorage + Defaults)
    ============================================================ */
 
-const CMS_STORAGE_KEY = "dr_rania_lotfi_cms_v7";
+const CMS_STORAGE_KEY = "dr_rania_lotfi_cms_v8";
 const BOOKINGS_STORAGE_KEY = "dr_rania_lotfi_bookings_v1";
 
 const DEFAULT_CMS = {
@@ -13,7 +13,7 @@ const DEFAULT_CMS = {
     defaultLang: "en",
     themePreset: "obsidian-gold",
     adminPin: "RL@2026#KSA!",
-    portraitSrc: "assets/dr-rania-lotfi.png"
+    portraitSrc: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728959/vr1fxg1zkoz8ph52uggs.png"
   },
   hero: {
     roleEn: "Dermatology & Aesthetic Medicine • Al Sondos Clinics, Jeddah",
@@ -233,6 +233,16 @@ const DEFAULT_CMS = {
       }
     ]
   },
+  reviews: [
+    { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728965/wq81wh3hremctjxju5zq.jpg", labelEn: "Google Review • 5.0 ★", labelAr: "تقييم جوجل • ٥.٠ ★" },
+    { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728965/xicrreur8ixbb28kf8gx.jpg", labelEn: "Google Review • Nose Threads", labelAr: "تقييم جوجل • خيوط الأنف" },
+    { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728966/wsuhgvec0755zx7zpbbs.jpg", labelEn: "Patient Story • Al Sondos", labelAr: "تجربة مراجعة • عيادات السندس" },
+    { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728967/oc32so2evaswxm4abxtd.jpg", labelEn: "Google Review • Local Guide", labelAr: "تقييم جوجل • مرشد محلي" },
+    { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728967/ugf2mbs0m1g7rarjjivv.jpg", labelEn: "Snapchat Feedback", labelAr: "رسالة سناب شات" },
+    { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728968/to0evgp7btnztv48key9.jpg", labelEn: "Patient Consultation", labelAr: "استشارة ومتابعة" },
+    { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728969/vhgvpf0cmmyanokscm1l.jpg", labelEn: "Direct Patient Message", labelAr: "رسالة شكر مباشرة" },
+    { src: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728970/q3tyrtzmuku1fv7qn6dm.jpg", labelEn: "Clinic Lounge • Skin Glow", labelAr: "عيادات السندس • نضارة البشرة" }
+  ],
   stories: [
     {
       id: "s-1",
@@ -280,7 +290,7 @@ const DEFAULT_CMS = {
     {
       id: "g-1",
       category: "injectables",
-      imageSrc: "assets/gallery/work-1.jpg",
+      imageSrc: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728960/kwfvheqhdlxycyyzsiy7.jpg",
       titleEn: "Natural Lip Filler — Before & After",
       titleAr: "فيلر الشفاه بلمسة طبيعية — قبل وبعد",
       tagEn: "Lip Artistry",
@@ -289,7 +299,7 @@ const DEFAULT_CMS = {
     {
       id: "g-2",
       category: "injectables",
-      imageSrc: "assets/gallery/work-2.jpg",
+      imageSrc: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728961/jblb47li3ffiauk2twmw.jpg",
       titleEn: "Under-Eye Tear Trough Filler",
       titleAr: "نتيجة حقن الفيلر تحت العين",
       tagEn: "Under-Eye",
@@ -298,7 +308,7 @@ const DEFAULT_CMS = {
     {
       id: "g-3",
       category: "injectables",
-      imageSrc: "assets/gallery/work-3.jpg",
+      imageSrc: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728962/jcm3pajivnjfqh9nmvbo.jpg",
       titleEn: "Lip Contour & Volume Balance",
       titleAr: "حقن فيلر شفايف وتحديد الكونتور",
       tagEn: "Lip Filler",
@@ -307,7 +317,7 @@ const DEFAULT_CMS = {
     {
       id: "g-4",
       category: "skin",
-      imageSrc: "assets/gallery/work-4.jpg",
+      imageSrc: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728963/mz1472xeffzrg5lc7ofe.jpg",
       titleEn: "Forehead Expression Botox",
       titleAr: "بوتوكس الجبهة — قبل وبعد",
       tagEn: "Soft Botox",
@@ -316,7 +326,7 @@ const DEFAULT_CMS = {
     {
       id: "g-5",
       category: "injectables",
-      imageSrc: "assets/gallery/work-5.jpg",
+      imageSrc: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728963/h0i2ispcioigftkevfuo.jpg",
       titleEn: "Lip Hydration & Gloss Definition",
       titleAr: "ترطيب وتحديد الشفاه بالفيلر",
       tagEn: "Lip Hydration",
@@ -325,7 +335,7 @@ const DEFAULT_CMS = {
     {
       id: "g-6",
       category: "contour",
-      imageSrc: "assets/gallery/work-6.jpg",
+      imageSrc: "https://res.cloudinary.com/ccnaucox/image/upload/f_auto,q_auto/v1796728964/udhvyf8egxukeywumyx2.jpg",
       titleEn: "Forehead Wrinkles Botox",
       titleAr: "علاج تجاعيد الجبهة بالبوتوكس",
       tagEn: "Botox Care",

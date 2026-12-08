@@ -49,6 +49,7 @@
         <button type="button" class="nav-item" data-tab="gallery" data-ai18n="tabGallery">معرض الأعمال (Gallery)</button>
         <button type="button" class="nav-item" data-tab="about" data-ai18n="tabAbout">عن الدكتورة والشهادات</button>
         <button type="button" class="nav-item" data-tab="stories" data-ai18n="tabStories">تجارب المراجعات</button>
+        <button type="button" class="nav-item" data-tab="cloud" data-ai18n="tabCloud">مركز رفع الصور (Cloud)</button>
         <button type="button" class="nav-item" data-tab="backup" data-ai18n="tabBackup">نسخ احتياطي واستيراد</button>
       </nav>
 
@@ -342,6 +343,36 @@
           <div id="storiesManagerList" class="items-stack"></div>
         </section>
 
+        <!-- TAB: CLOUDINARY UPLOAD CENTER -->
+        <section class="tab-panel" id="panel-cloud">
+          <div class="card">
+            <h3 class="card-title">مركز رفع الصور السحابي — Cloudinary (f_auto, q_auto)</h3>
+            <p class="muted-note">
+              كل صورة تترفع هنا بتتحول تلقائياً لرابط سحابي مضغوط بصيغة <code>f_auto,q_auto</code> بدون سحب أي ترافيك من استضافة الموقع (Vercel).
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:16px 0;">
+              <label class="btn-primary" for="cloudCenterFileInput" style="cursor:pointer;">+ اختيار ورفع صورة جديدة ☁️</label>
+              <input type="file" id="cloudCenterFileInput" accept="image/*" hidden />
+              <span id="cloudUploadStatus" style="font-size:0.88rem; color:#d4af6a;"></span>
+            </div>
+            <div id="cloudResultBox" style="display:none; margin-top:14px; padding:16px; border-radius:14px; background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,106,0.35);">
+              <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+                <img id="cloudResultPreview" src="" alt="Uploaded preview" style="width:92px; height:92px; object-fit:cover; border-radius:12px; border:1px solid rgba(212,175,106,0.4);" />
+                <div style="flex:1; min-width:240px;">
+                  <label style="display:block; font-size:0.8rem; color:#d4af6a; margin-bottom:6px;">رابط Cloudinary الجاهز (f_auto,q_auto):</label>
+                  <input type="text" id="cloudResultUrl" readonly dir="ltr" style="width:100%; padding:10px; border-radius:10px; background:#0d0f15; color:#fff; border:1px solid rgba(255,255,255,0.15);" />
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                    <button type="button" class="btn-outline-sm" id="cloudCopyUrlBtn">نسخ الرابط 📋</button>
+                    <button type="button" class="btn-primary btn-sm" id="cloudSetPortraitBtn">تعيين كصورة الدكتورة</button>
+                    <button type="button" class="btn-primary btn-sm" id="cloudAddGalleryBtn">إضافة لمعرض الأعمال</button>
+                    <button type="button" class="btn-primary btn-sm" id="cloudAddReviewBtn">إضافة للريفيوهات</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- TAB: BACKUP & EXPORT -->
         <section class="tab-panel" id="panel-backup">
           <div class="card">
@@ -361,8 +392,8 @@
     </main>
   </div>
 
-  <script src="firebase-sync.js?v=16"></script>
-  <script src="cms-data.js?v=16"></script>
-  <script src="admin.js?v=16"></script>
+  <script src="firebase-sync.js?v=17"></script>
+  <script src="cms-data.js?v=17"></script>
+  <script src="admin.js?v=17"></script>
 </body>
 </html>
