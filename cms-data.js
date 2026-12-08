@@ -367,6 +367,7 @@ function loadCMS() {
         injectables: Array.isArray(parsed.treatments?.injectables) ? parsed.treatments.injectables : deepClone(DEFAULT_CMS.treatments.injectables),
         contour: Array.isArray(parsed.treatments?.contour) ? parsed.treatments.contour : deepClone(DEFAULT_CMS.treatments.contour)
       },
+      reviews: Array.isArray(parsed.reviews) ? parsed.reviews : deepClone(DEFAULT_CMS.reviews),
       stories: Array.isArray(parsed.stories) ? parsed.stories : deepClone(DEFAULT_CMS.stories),
       gallery: Array.isArray(parsed.gallery) ? parsed.gallery : deepClone(DEFAULT_CMS.gallery),
       contact: { ...DEFAULT_CMS.contact, ...(parsed.contact || {}) }
